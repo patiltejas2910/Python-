@@ -1,0 +1,49 @@
+import pandas as pd
+import numpy as np
+from sklearn.impute import KNNImputer
+
+data={
+      'Age':[25,30,np.nan,35,40,np.nan],
+      'Salary':[50000,54000,58000,np.nan,62000,60000],
+      'Department':['HR','IT',np.nan,'Finance','IT','HR']
+      }
+
+print(data)
+
+df=pd.DataFrame(data)
+
+print(df)
+
+print(df.isnull())
+
+print(df.isnull().sum())
+
+df['Age']=df['Age'].fillna(df['Age'].mean())
+
+print(df)
+
+df['Salary']=df['Salary'].fillna(df['Salary'].median())
+
+print(df)
+      
+df['Department']=df['Department'].fillna(df['Department'].mode()[0])
+
+print(df)
+
+df_ffill = df.fillna(method='ffill')
+print(df_ffill)
+
+df_bfill = df.fillna(method='bfill')
+print(df_bfill)
+
+data_knn = {
+    'Age' : [25, 30, np.nan, 35, 40],
+    'Salary' : [50000, 54000, 58000, np.nan, 62000]
+    }
+df_knn = pd.DataFrame(data_knn)
+imputer = KNNImputer(n_neighbors=2)
+df_imputed = pd.DataFrame(
+imputer.fit_transform(df_knn),
+columns=df_knn.columns
+)
+print(df_imputed)
